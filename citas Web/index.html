@@ -1,0 +1,804 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CITASMED - Iniciar sesión</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        :root {
+            --azul: #0b4168;
+            --azul-claro: #edf7fc;
+            --azul-boton: #3d93c8;
+            --borde: #d5e3ed;
+            --texto: #7893aa;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            font-family: Arial, Helvetica, sans-serif;
+            background: linear-gradient(180deg, #f5fbfe 0%, #edf7fc 100%);
+            color: var(--azul);
+        }
+
+        main {
+            min-height: 100vh;
+            padding: 34px 35px 0;
+        }
+
+        .pagina {
+            max-width: 1490px;
+            margin: auto;
+        }
+
+        .contenido {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) 412px;
+            gap: 26px;
+        }
+
+        .presentacion {
+            overflow: hidden;
+            background: white;
+            border: 1px solid var(--borde);
+            border-radius: 28px;
+        }
+
+        .hero {
+            height: 353px;
+            padding: 32px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            background:
+                linear-gradient(90deg, rgba(5, 52, 83, .76), rgba(5, 52, 83, .22)),
+                url("img/clinica.jpg") center/cover no-repeat;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+        }
+
+        .logo-icono {
+            width: 49px;
+            height: 49px;
+            display: grid;
+            place-items: center;
+            position: relative;
+            background: white;
+            border-radius: 8px;
+        }
+
+        .logo-icono i:first-child {
+            color: #26a8b8;
+            font-size: 30px;
+        }
+
+        .logo-icono i:last-child {
+            position: absolute;
+            color: #ee3d54;
+            font-size: 15px;
+        }
+
+        .logo strong {
+            color: white;
+            font-size: 18px;
+        }
+
+        .hero-text {
+            max-width: 650px;
+            color: white;
+        }
+
+        .hero-text small,
+        .mision small,
+        .vision small,
+        .acceso {
+            color: #1870a9;
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 1.5px;
+        }
+
+        .hero-text small {
+            color: white;
+        }
+
+        .hero-text h1 {
+            margin: 10px 0 0;
+            font-size: 34px;
+            line-height: 1.1;
+            font-weight: 400;
+        }
+
+        .informacion {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+        }
+
+        .mision,
+        .vision {
+            padding: 37px 22px 30px;
+        }
+
+        .vision {
+            border-left: 1px solid var(--borde);
+        }
+
+        .mision h2,
+        .vision h2 {
+            margin: 20px 0 8px;
+            color: var(--azul);
+            font-size: 24px;
+            line-height: 1.45;
+        }
+
+        .mision p,
+        .vision p {
+            margin: 0;
+            color: var(--texto);
+            font-size: 24px;
+            line-height: 1.48;
+        }
+
+        .login {
+            align-self: start;
+            min-height: 660px;
+            padding: 34px 36px;
+            background: white;
+            border: 1px solid var(--borde);
+            border-radius: 28px;
+        }
+
+        .login .logo {
+            margin-bottom: 38px;
+        }
+
+        .login .logo strong {
+            color: #0d5b86;
+        }
+
+        .acceso {
+            margin-bottom: 18px;
+        }
+
+        .login h2 {
+            margin: 0 0 14px;
+            color: var(--azul);
+            font-size: 36px;
+            font-weight: 400;
+        }
+
+        .descripcion {
+            margin: 0 0 30px;
+            color: var(--texto);
+            font-size: 17px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 10px;
+            color: var(--azul);
+            font-size: 14px;
+            font-weight: 700;
+        }
+
+        select,
+        input {
+            width: 100%;
+            height: 65px;
+            margin-bottom: 16px;
+            padding: 0 14px;
+            border: 1px solid #cadce9;
+            border-radius: 12px;
+            outline: none;
+            color: #6d8aa1;
+            font-size: 18px;
+            background: white;
+        }
+
+        select:focus,
+        input:focus {
+            border-color: var(--azul-boton);
+            box-shadow: 0 0 0 3px rgba(61, 147, 200, .1);
+        }
+
+        input::placeholder {
+            color: #7893a9;
+        }
+
+        button {
+            width: 100%;
+            height: 45px;
+            margin-top: -2px;
+            border: 0;
+            border-radius: 10px;
+            background: var(--azul-boton);
+            color: white;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #2e82b7;
+        }
+
+        button:disabled {
+            opacity: .7;
+            cursor: wait;
+        }
+
+        #mensaje {
+            margin-top: 15px;
+            text-align: center;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .recuperar {
+            margin-top: 15px;
+            text-align: center;
+        }
+
+        .recuperar a {
+            color: var(--azul-boton);
+            font-size: 14px;
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        .recuperar a:hover {
+            color: var(--azul);
+            text-decoration: underline;
+        }
+
+        .registro {
+            margin-top: 20px;
+            padding-top: 19px;
+            border-top: 1px solid var(--borde);
+            text-align: center;
+        }
+
+        .registro p {
+            margin: 0 0 9px;
+            color: var(--texto);
+            font-size: 14px;
+        }
+
+        .registro a {
+            color: var(--azul-boton);
+            font-size: 15px;
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        .registro a:hover {
+            color: var(--azul);
+            text-decoration: underline;
+        }
+
+        footer {
+            max-width: 1490px;
+            margin: 20px auto 0;
+            padding: 21px 5px 15px;
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr 1fr;
+            gap: 25px;
+            border-top: 1px solid var(--borde);
+            color: var(--texto);
+            font-size: 12px;
+        }
+
+        footer strong {
+            display: block;
+            margin-bottom: 7px;
+            color: var(--azul);
+            font-size: 13px;
+        }
+
+        footer .derechos {
+            text-align: right;
+            align-self: end;
+        }
+
+        @media (max-width: 1000px) {
+            main {
+                padding: 20px;
+            }
+
+            .contenido {
+                grid-template-columns: 1fr;
+            }
+
+            .login {
+                min-height: auto;
+            }
+
+            footer {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            footer .derechos {
+                text-align: left;
+            }
+        }
+
+        @media (max-width: 650px) {
+            .hero {
+                height: 330px;
+                padding: 25px;
+            }
+
+            .hero-text h1 {
+                font-size: 28px;
+            }
+
+            .informacion {
+                grid-template-columns: 1fr;
+            }
+
+            .vision {
+                border-left: 0;
+                border-top: 1px solid var(--borde);
+            }
+
+            .mision p,
+            .vision p {
+                font-size: 19px;
+            }
+
+            .login {
+                padding: 28px 24px;
+            }
+
+            footer {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<main>
+    <section class="pagina">
+
+        <section class="contenido">
+
+            <section class="presentacion">
+
+                <header class="hero">
+
+                    <span class="logo">
+                        <span class="logo-icono">
+                            <i class="bi bi-plus-square"></i>
+                            <i class="bi bi-heart-pulse-fill"></i>
+                        </span>
+
+                        <strong>CITASMED</strong>
+                    </span>
+
+                    <article class="hero-text">
+                        <small>CLÍNICA SAGRADO CORAZÓN</small>
+
+                        <h1>
+                            Atención médica cercana, organizada y confiable.
+                        </h1>
+                    </article>
+
+                </header>
+
+                <section class="informacion">
+
+                    <article class="mision">
+                        <small>NUESTRA MISIÓN</small>
+
+                        <h2>Cuidar con calidad y calidez</h2>
+
+                        <p>
+                            Brindar atención médica accesible, humana y oportuna,
+                            facilitando la organización de cada consulta.
+                        </p>
+                    </article>
+
+                    <article class="vision">
+                        <small>NUESTRA VISIÓN</small>
+
+                        <h2>Una clínica conectada con su comunidad</h2>
+
+                        <p>
+                            Ser un referente regional por la confianza,
+                            el servicio y el uso responsable de la tecnología.
+                        </p>
+                    </article>
+
+                </section>
+
+            </section>
+
+            <aside class="login">
+
+                <header class="logo">
+                    <span class="logo-icono">
+                        <i class="bi bi-plus-square"></i>
+                        <i class="bi bi-heart-pulse-fill"></i>
+                    </span>
+
+                    <strong>CITASMED</strong>
+                </header>
+
+                <p class="acceso">ACCESO AL SISTEMA</p>
+
+                <h2>Iniciar sesión</h2>
+
+                <p class="descripcion">
+                    Ingresa con el perfil correspondiente.
+                </p>
+
+                <form id="loginForm">
+
+                    <label for="tipo">Tipo de usuario</label>
+
+                    <select id="tipo" name="tipo" required>
+                        <option value="">Selecciona un tipo de usuario</option>
+                        <option value="Paciente">Paciente</option>
+                        <option value="Médico">Médico</option>
+                        <option value="Administrador">Administrador</option>
+                        <option value="Personal de asistencia médica">Personal de asistencia médica</option>
+                    </select>
+
+                    <label for="correo">Correo electrónico</label>
+
+                    <input
+                        id="correo"
+                        name="correo"
+                        type="email"
+                        placeholder="usuario@citasmed.mx"
+                        autocomplete="username"
+                        required
+                    >
+
+                    <label for="contrasena">Contraseña</label>
+
+                    <input
+                        id="contrasena"
+                        name="contrasena"
+                        type="password"
+                        placeholder="••••••••"
+                        autocomplete="current-password"
+                        required
+                    >
+
+                    <button id="btnIngresar" type="submit">
+                        Ingresar
+                    </button>
+
+                    <p id="mensaje" role="status" aria-live="polite"></p>
+
+                </form>
+
+                <section class="recuperar">
+
+                    <a href="recuperar-contrasena.html">
+                        ¿Olvidaste tu contraseña?
+                    </a>
+
+                </section>
+
+                <section class="registro">
+
+                    <p>¿No tienes una cuenta?</p>
+
+                    <a href="registro_paciente.html">
+                        <i class="bi bi-person-plus-fill"></i>
+                        Crear cuenta de paciente
+                    </a>
+
+                </section>
+
+            </aside>
+
+        </section>
+
+        <footer>
+
+            <p>
+                <strong>Clínica Sagrado Corazón</strong>
+                Huejutla de Reyes, Hidalgo
+            </p>
+
+            <p>
+                <strong>Horario de atención</strong>
+                Lunes a viernes · 08:00–18:00
+            </p>
+
+            <p>
+                <strong>Contacto</strong>
+                7713501991 · Información y citas
+            </p>
+
+            <p class="derechos">
+                © 2026 CITASMED · Aviso de privacidad
+            </p>
+
+        </footer>
+
+    </section>
+</main>
+
+<script>
+
+document.getElementById("loginForm").addEventListener("submit", async function(event) {
+
+    event.preventDefault();
+
+    const formulario = new FormData(this);
+
+    const mensaje = document.getElementById("mensaje");
+
+    const boton = document.getElementById("btnIngresar");
+
+    mensaje.textContent = "Verificando datos...";
+
+    mensaje.style.color = "#1870a9";
+
+    boton.disabled = true;
+
+    try {
+
+        const respuesta = await fetch(
+            "https://raulavm.somos4a.org/citasWeb/login.php",
+            {
+                method: "POST",
+                body: formulario,
+                cache: "no-store"
+            }
+        );
+
+        const texto = await respuesta.text();
+
+        console.log("Código HTTP:", respuesta.status);
+
+        console.log("Respuesta:", texto);
+
+        let data;
+
+        try {
+
+            data = JSON.parse(texto);
+
+        } catch (error) {
+
+            console.error("Respuesta de PHP:", texto);
+
+            mensaje.textContent =
+                "El servidor no devolvió una respuesta JSON válida.";
+
+            mensaje.style.color = "#d33c4f";
+
+            boton.disabled = false;
+
+            return;
+
+        }
+
+        if (!respuesta.ok) {
+
+            mensaje.textContent =
+                data.mensaje ||
+                "Error al iniciar sesión.";
+
+            mensaje.style.color = "#d33c4f";
+
+            boton.disabled = false;
+
+            return;
+
+        }
+
+        if (data.exito !== true) {
+
+            mensaje.textContent =
+                data.mensaje ||
+                "Correo, contraseña o tipo de usuario incorrectos.";
+
+            mensaje.style.color = "#d33c4f";
+
+            boton.disabled = false;
+
+            return;
+
+        }
+
+        if (!data.id_usuario) {
+
+            mensaje.textContent =
+                "No se recibió el ID del usuario.";
+
+            mensaje.style.color = "#d33c4f";
+
+            boton.disabled = false;
+
+            return;
+
+        }
+
+        if (!data.rol) {
+
+            mensaje.textContent =
+                "No se recibió el tipo de usuario.";
+
+            mensaje.style.color = "#d33c4f";
+
+            boton.disabled = false;
+
+            return;
+
+        }
+
+        let rol = String(data.rol)
+            .trim()
+            .toLowerCase();
+
+        rol = rol.normalize("NFD")
+            .replace(/[\u0300-\u036f]/g, "");
+
+        if (rol === "personal de asistencia medica") {
+
+            rol = "personal_asistencia_medica";
+
+        }
+
+        if (
+            rol !== "paciente" &&
+            rol !== "medico" &&
+            rol !== "administrador" &&
+            rol !== "personal_asistencia_medica"
+        ) {
+
+            mensaje.textContent =
+                "El tipo de usuario no es válido.";
+
+            mensaje.style.color = "#d33c4f";
+
+            boton.disabled = false;
+
+            return;
+
+        }
+
+        if (
+            (rol === "administrador" ||
+            rol === "personal_asistencia_medica") &&
+            !data.pagina_inicio
+        ) {
+
+            mensaje.textContent =
+                "No se configuró la página de inicio para este usuario.";
+
+            mensaje.style.color = "#d33c4f";
+
+            boton.disabled = false;
+
+            return;
+
+        }
+
+        sessionStorage.clear();
+
+        sessionStorage.setItem(
+            "id_usuario",
+            String(data.id_usuario)
+        );
+
+        sessionStorage.setItem(
+            "nombre",
+            String(data.nombre || "")
+        );
+
+        sessionStorage.setItem(
+            "apellidos",
+            String(data.apellidos || "")
+        );
+
+        sessionStorage.setItem(
+            "correo",
+            String(data.correo || "")
+        );
+
+        sessionStorage.setItem(
+            "rol",
+            rol
+        );
+
+        if (data.id_medico) {
+
+            sessionStorage.setItem(
+                "id_medico",
+                String(data.id_medico)
+            );
+
+        }
+
+        mensaje.textContent =
+            "Inicio de sesión correcto";
+
+        mensaje.style.color = "#16804b";
+
+        setTimeout(function() {
+
+            if (rol === "paciente") {
+
+                window.location.href =
+                    data.pagina_inicio ||
+                    "paciente.html";
+
+                return;
+
+            }
+
+            if (rol === "personal_asistencia_medica") {
+
+                window.location.href =
+                    data.pagina_inicio ||
+                    "empleado.html";
+
+                return;
+
+            }
+
+            if (rol === "medico") {
+
+                window.location.href =
+                    data.pagina_inicio ||
+                    "menu-medico.html";
+
+                return;
+
+            }
+
+            if (rol === "administrador") {
+
+                window.location.href =
+                    data.pagina_inicio ||
+                    "administrador.html";
+
+                return;
+
+            }
+
+        }, 300);
+
+    } catch (error) {
+
+        console.error(
+            "Error de conexión:",
+            error
+        );
+
+        mensaje.textContent =
+            "No se pudo conectar con login.php. Verifica tu conexión.";
+
+        mensaje.style.color = "#d33c4f";
+
+        boton.disabled = false;
+
+    }
+
+});
+
+</script>
+
+</body>
+
+</html>

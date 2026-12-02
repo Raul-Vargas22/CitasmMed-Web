@@ -1,0 +1,1145 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>CITASMED - Citas asignadas</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        :root {
+            --azul: #0b4168;
+            --azul-medio: #1975aa;
+            --azul-boton: #3d93c8;
+            --azul-claro: #edf7fc;
+            --borde: #d6e4ed;
+            --texto: #6f8ba3;
+            --blanco: #ffffff;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            font-family: Arial, Helvetica, sans-serif;
+            background: linear-gradient(180deg, #f5fbfe 0%, #edf7fc 100%);
+            color: var(--azul);
+        }
+
+        .contenedor {
+            min-height: 100vh;
+            padding: 25px 32px;
+        }
+
+        .aplicacion {
+            max-width: 1450px;
+            min-height: calc(100vh - 50px);
+            margin: auto;
+            background: #fff;
+            border: 1px solid var(--borde);
+            border-radius: 28px;
+            overflow: hidden;
+            box-shadow: 0 12px 35px rgba(19, 75, 108, 0.08);
+        }
+
+        .barra-superior {
+            height: 68px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 30px;
+            background: #fff;
+            border-bottom: 1px solid var(--borde);
+        }
+
+        .barra-superior h6 {
+            margin: 0;
+            color: var(--azul);
+            font-size: 17px;
+            font-weight: 700;
+        }
+
+        .barra-superior span {
+            color: #7893aa;
+            font-size: 13px;
+        }
+
+        .cuerpo {
+            display: flex;
+            min-height: calc(100vh - 118px);
+        }
+
+        .sidebar {
+            width: 250px;
+            flex-shrink: 0;
+            display: flex;
+            flex-direction: column;
+            padding: 28px 20px;
+            background: linear-gradient(180deg, #f7fcfe 0%, #eef8fc 100%);
+            border-right: 1px solid var(--borde);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 5px 8px 30px;
+        }
+
+        .logo-icono {
+            width: 46px;
+            height: 46px;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #1b9ab5;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px rgba(20, 80, 110, 0.08);
+        }
+
+        .logo-icono .bi-plus-square {
+            font-size: 31px;
+            color: #26a8b8;
+        }
+
+        .logo-icono .corazon {
+            position: absolute;
+            color: #ee3d54;
+            font-size: 17px;
+            top: 14px;
+            left: 14px;
+        }
+
+        .logo h5 {
+            margin: 0;
+            font-size: 17px;
+            font-weight: 800;
+            color: var(--azul);
+            letter-spacing: .3px;
+        }
+
+        .perfil-activo {
+            margin: 0 5px 25px;
+            padding: 15px;
+            background: white;
+            border: 1px solid var(--borde);
+            border-radius: 13px;
+        }
+
+        .perfil-activo small {
+            display: block;
+            color: #2580b2;
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: 1.2px;
+            margin-bottom: 6px;
+        }
+
+        .perfil-activo strong {
+            font-size: 15px;
+            color: var(--azul);
+        }
+
+        .menu {
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+        }
+
+        .menu a {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 13px 14px;
+            color: #6e8aa2;
+            text-decoration: none;
+            border-radius: 11px;
+            font-size: 14px;
+            font-weight: 600;
+            transition: .2s;
+        }
+
+        .menu a i {
+            font-size: 17px;
+        }
+
+        .menu a:hover {
+            color: var(--azul);
+            background: #e8f4fa;
+        }
+
+        .menu a.activo {
+            color: var(--azul);
+            background: #dff0f8;
+            font-weight: 700;
+            box-shadow: inset 3px 0 0 var(--azul-medio);
+        }
+
+        .sidebar-inferior {
+            margin-top: auto;
+        }
+
+        .cerrar-sesion {
+            border-top: 1px solid var(--borde);
+            padding-top: 20px;
+            margin-top: 20px;
+        }
+
+        .cerrar-sesion a {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 12px;
+            text-decoration: none;
+            color: #718da5;
+            font-size: 13px;
+        }
+
+        .cerrar-sesion a:hover {
+            color: #c33c4f;
+        }
+
+        .usuario {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+            margin-top: 14px;
+            padding: 14px 10px;
+            border-top: 1px solid var(--borde);
+        }
+
+        .usuario-inicial {
+            width: 39px;
+            height: 39px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #dceef7;
+            color: var(--azul);
+            border-radius: 50%;
+            font-size: 11px;
+            font-weight: 800;
+        }
+
+        .usuario strong {
+            display: block;
+            font-size: 12px;
+            color: var(--azul);
+            margin-bottom: 2px;
+        }
+
+        .usuario small {
+            color: #7b96aa;
+            font-size: 11px;
+        }
+
+        .contenido {
+            flex: 1;
+            min-width: 0;
+            background: #f8fcfe;
+        }
+
+        .encabezado {
+            min-height: 91px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 38px;
+            background: white;
+            border-bottom: 1px solid var(--borde);
+        }
+
+        .encabezado p {
+            margin: 0;
+            color: #7893aa;
+            font-size: 13px;
+        }
+
+        .encabezado-usuario {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .etiqueta-medico {
+            color: #1870a9;
+            background: #eaf5fb;
+            border: 1px solid #d5e9f3;
+            border-radius: 30px;
+            padding: 7px 13px;
+            font-size: 11px;
+            font-weight: 700;
+        }
+
+        .avatar {
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #d7edf7, #9ecbe0);
+        }
+
+        .area-trabajo {
+            padding: 40px 45px 55px;
+        }
+
+        .regresar {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: #397fa7;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 32px;
+        }
+
+        .regresar:hover {
+            color: var(--azul);
+        }
+
+        .subtitulo {
+            color: #1870a9;
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 1.5px;
+            margin-bottom: 9px;
+        }
+
+        .area-trabajo h2 {
+            margin: 0 0 10px;
+            color: var(--azul);
+            font-size: 32px;
+            font-weight: 400;
+            letter-spacing: -.5px;
+        }
+
+        .descripcion {
+            margin: 0 0 32px;
+            color: #7893aa;
+            font-size: 15px;
+        }
+
+        .filtros {
+            display: grid;
+            grid-template-columns: minmax(260px, 1fr) 210px auto;
+            gap: 13px;
+            align-items: end;
+            margin-bottom: 28px;
+            padding: 20px;
+            background: white;
+            border: 1px solid var(--borde);
+            border-radius: 17px;
+        }
+
+        .filtro {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .filtro label {
+            margin-bottom: 7px;
+            color: #1870a9;
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: .8px;
+        }
+
+        .campo-filtro {
+            width: 100%;
+            height: 43px;
+            padding: 0 13px;
+            color: #55768f;
+            background: #f8fcfe;
+            border: 1px solid var(--borde);
+            border-radius: 9px;
+            outline: none;
+            font-size: 13px;
+        }
+
+        .campo-filtro:focus {
+            border-color: #8dbed6;
+            box-shadow: 0 0 0 3px rgba(61, 147, 200, .08);
+        }
+
+        .btn-filtrar {
+            height: 43px;
+            padding: 0 18px;
+            border: 0;
+            color: white;
+            background: var(--azul-boton);
+            border-radius: 9px;
+            font-size: 12px;
+            font-weight: 700;
+            transition: .2s;
+        }
+
+        .btn-filtrar:hover {
+            background: #2e82b7;
+        }
+
+        .btn-limpiar {
+            height: 43px;
+            padding: 0 18px;
+            border: 1px solid var(--borde);
+            color: #5f819b;
+            background: white;
+            border-radius: 9px;
+            font-size: 12px;
+            font-weight: 700;
+            transition: .2s;
+        }
+
+        .btn-limpiar:hover {
+            color: var(--azul);
+            background: #edf7fc;
+        }
+
+        .resultado-filtro {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 15px;
+        }
+
+        .resultado-filtro span {
+            color: #7893aa;
+            font-size: 12px;
+        }
+
+        .resultado-filtro strong {
+            color: var(--azul);
+        }
+
+        .lista-citas {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .cita {
+            display: grid;
+            grid-template-columns: 58px 1fr auto;
+            align-items: center;
+            gap: 18px;
+            min-height: 110px;
+            padding: 20px 22px;
+            background: white;
+            border: 1px solid var(--borde);
+            border-radius: 17px;
+            transition: transform .2s, box-shadow .2s, border-color .2s;
+        }
+
+        .cita:hover {
+            transform: translateY(-2px);
+            border-color: #bfd8e7;
+            box-shadow: 0 8px 25px rgba(22, 85, 118, .08);
+        }
+
+        .cita.oculta {
+            display: none;
+        }
+
+        .cita-icono {
+            width: 51px;
+            height: 51px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #eaf6fb;
+            color: #398db8;
+            border-radius: 50%;
+            font-size: 27px;
+        }
+
+        .cita-informacion {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .cita-informacion strong {
+            color: var(--azul);
+            font-size: 16px;
+            margin-bottom: 5px;
+        }
+
+        .cita-informacion span {
+            color: #5f819b;
+            font-size: 13px;
+            margin-bottom: 5px;
+        }
+
+        .cita-informacion small {
+            color: #8aa1b3;
+            font-size: 12px;
+        }
+
+        .cita-acciones {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+        }
+
+        .estado-cita {
+            display: inline-flex;
+            align-items: center;
+            padding: 7px 13px;
+            color: #287653;
+            background: #eaf7f0;
+            border: 1px solid #d0eadb;
+            border-radius: 30px;
+            font-size: 11px;
+            font-weight: 700;
+        }
+
+        .btn-paciente {
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+            min-height: 40px;
+            padding: 0 16px;
+            color: white;
+            background: var(--azul-boton);
+            border-radius: 9px;
+            text-decoration: none;
+            font-size: 12px;
+            font-weight: 700;
+            transition: .2s;
+        }
+
+        .btn-paciente:hover {
+            background: #2e82b7;
+            color: white;
+        }
+
+        .sin-resultados {
+            display: none;
+            padding: 35px 20px;
+            text-align: center;
+            color: #7893aa;
+            background: white;
+            border: 1px solid var(--borde);
+            border-radius: 17px;
+        }
+
+        .sin-resultados i {
+            display: block;
+            margin-bottom: 10px;
+            color: #8fb9ce;
+            font-size: 35px;
+        }
+
+        .sin-resultados strong {
+            display: block;
+            margin-bottom: 5px;
+            color: var(--azul);
+            font-size: 15px;
+        }
+
+        .sin-resultados span {
+            font-size: 12px;
+        }
+
+        @media (max-width: 1000px) {
+            .sidebar {
+                width: 220px;
+            }
+
+            .area-trabajo {
+                padding: 35px 28px;
+            }
+
+            .filtros {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .btn-filtrar,
+            .btn-limpiar {
+                width: 100%;
+            }
+
+            .cita {
+                grid-template-columns: 55px 1fr;
+            }
+
+            .cita-acciones {
+                grid-column: 2;
+            }
+        }
+
+        @media (max-width: 760px) {
+            .contenedor {
+                padding: 0;
+            }
+
+            .aplicacion {
+                min-height: 100vh;
+                border-radius: 0;
+                border: 0;
+            }
+
+            .cuerpo {
+                flex-direction: column;
+            }
+
+            .sidebar {
+                width: 100%;
+                border-right: 0;
+                border-bottom: 1px solid var(--borde);
+            }
+
+            .menu {
+                flex-direction: row;
+                overflow-x: auto;
+            }
+
+            .menu a {
+                white-space: nowrap;
+            }
+
+            .sidebar-inferior {
+                display: none;
+            }
+
+            .encabezado {
+                padding: 0 20px;
+            }
+
+            .area-trabajo {
+                padding: 30px 20px;
+            }
+
+            .filtros {
+                grid-template-columns: 1fr;
+                padding: 17px;
+            }
+
+            .cita {
+                grid-template-columns: 48px 1fr;
+                padding: 18px;
+            }
+
+            .cita-acciones {
+                grid-column: 1 / -1;
+                flex-wrap: wrap;
+            }
+
+            .btn-paciente {
+                flex: 1;
+                justify-content: center;
+            }
+        }
+
+        @media (max-width: 500px) {
+            .barra-superior {
+                padding: 0 18px;
+            }
+
+            .barra-superior span {
+                display: none;
+            }
+
+            .encabezado p {
+                font-size: 11px;
+            }
+
+            .etiqueta-medico {
+                display: none;
+            }
+
+            .area-trabajo h2 {
+                font-size: 28px;
+            }
+
+            .resultado-filtro {
+                align-items: flex-start;
+                flex-direction: column;
+                gap: 5px;
+            }
+
+            .cita {
+                grid-template-columns: 1fr;
+            }
+
+            .cita-icono {
+                width: 45px;
+                height: 45px;
+            }
+
+            .cita-acciones {
+                grid-column: 1;
+            }
+
+            .estado-cita {
+                width: fit-content;
+            }
+
+            .btn-paciente {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="contenedor">
+    <div class="aplicacion">
+
+        <header class="barra-superior">
+            <h6>Citas asignadas</h6>
+            <span>Médico · Web</span>
+        </header>
+
+        <div class="cuerpo">
+
+            <aside class="sidebar">
+
+                <div class="logo">
+                    <div class="logo-icono">
+                        <i class="bi bi-plus-square"></i>
+                        <i class="bi bi-heart-pulse-fill corazon"></i>
+                    </div>
+
+                    <h5>CITASMED</h5>
+                </div>
+
+                <div class="perfil-activo">
+                    <small>PERFIL ACTIVO</small>
+                    <strong>Médico</strong>
+                </div>
+
+                <nav class="menu">
+
+                    <a href="https://raulavm.somos4a.org/citasWeb/menu-medico.html">
+                        <i class="bi bi-house-door"></i>
+                        <span>Inicio</span>
+                    </a>
+
+                    <a href="https://raulavm.somos4a.org/citasWeb/citas-medico.html" class="activo">
+                        <i class="bi bi-calendar3"></i>
+                        <span>Citas asignadas</span>
+                    </a>
+
+                    <a href="https://raulavm.somos4a.org/citasWeb/datosPaciente.html">
+                        <i class="bi bi-people"></i>
+                        <span>Datos del paciente</span>
+                    </a>
+
+                </nav>
+
+                <div class="sidebar-inferior">
+
+                    <div class="cerrar-sesion">
+
+                        <a href="https://raulavm.somos4a.org/citasWeb/index.html">
+
+                            <i class="bi bi-box-arrow-right"></i>
+
+                            <span>Cerrar sesión</span>
+
+                        </a>
+
+                    </div>
+
+                    <div class="usuario">
+
+                        <div class="usuario-inicial">
+                            MÉDICO
+                        </div>
+
+                        <div>
+
+                            <strong>
+                                Nombre usuario
+                            </strong>
+
+                            <small>
+                                Médico
+                            </small>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </aside>
+
+            <main class="contenido">
+
+                <div class="encabezado">
+
+                    <p>
+                        Clínica Sagrado Corazón · Gestión de citas médicas
+                    </p>
+
+                    <div class="encabezado-usuario">
+
+                        <span class="etiqueta-medico">
+                            Médico
+                        </span>
+
+                        <div class="avatar"></div>
+
+                    </div>
+
+                </div>
+
+                <section class="area-trabajo">
+
+                    <a href="https://raulavm.somos4a.org/citasWeb/menu-medico.html"
+                       class="regresar">
+
+                        <i class="bi bi-arrow-left"></i>
+
+                        Regresar al panel
+
+                    </a>
+
+                    <div class="subtitulo">
+                        AGENDA PERSONAL
+                    </div>
+
+                    <h2>
+                        Citas asignadas
+                    </h2>
+
+                    <p class="descripcion">
+                        Busca un paciente o filtra las citas por fecha para localizar rápidamente una consulta.
+                    </p>
+
+                    <div class="filtros">
+
+                        <div class="filtro">
+
+                            <label for="buscarPaciente">
+                                BUSCAR PACIENTE
+                            </label>
+
+                            <input
+                                type="text"
+                                id="buscarPaciente"
+                                class="campo-filtro"
+                                placeholder="Nombre del paciente"
+                                autocomplete="off"
+                            >
+
+                        </div>
+
+                        <div class="filtro">
+
+                            <label for="filtrarFecha">
+                                FECHA DE LA CITA
+                            </label>
+
+                            <input
+                                type="date"
+                                id="filtrarFecha"
+                                class="campo-filtro"
+                            >
+
+                        </div>
+
+                        <div class="filtro">
+
+                            <button
+                                type="button"
+                                class="btn-filtrar"
+                                id="btnFiltrar"
+                            >
+                                <i class="bi bi-search"></i>
+                                Buscar
+                            </button>
+
+                            <button
+                                type="button"
+                                class="btn-limpiar"
+                                id="btnLimpiar"
+                            >
+                                <i class="bi bi-x-circle"></i>
+                                Limpiar
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                    <div class="resultado-filtro">
+
+                        <span>
+                            Citas encontradas:
+                            <strong id="contadorCitas">3</strong>
+                        </span>
+
+                        <span id="textoFiltro">
+                            Mostrando todas las citas
+                        </span>
+
+                    </div>
+
+                    <div class="lista-citas" id="listaCitas">
+
+                        <div
+                            class="cita"
+                            data-paciente="Ana López"
+                            data-fecha="2026-06-17"
+                        >
+
+                            <div class="cita-icono">
+                                <i class="bi bi-person-circle"></i>
+                            </div>
+
+                            <div class="cita-informacion">
+
+                                <strong>
+                                    Ana López
+                                </strong>
+
+                                <span>
+                                    Consulta general
+                                </span>
+
+                                <small>
+                                    17 de junio · 09:00 h
+                                </small>
+
+                            </div>
+
+                            <div class="cita-acciones">
+
+                                <span class="estado-cita">
+                                    Confirmada
+                                </span>
+
+                                <a
+                                    href="https://raulavm.somos4a.org/citasWeb/datosPaciente.html"
+                                    class="btn-paciente"
+                                >
+                                    Ver datos del paciente
+                                    <i class="bi bi-arrow-right"></i>
+                                </a>
+
+                            </div>
+
+                        </div>
+
+                        <div
+                            class="cita"
+                            data-paciente="Roberto Díaz"
+                            data-fecha="2026-06-17"
+                        >
+
+                            <div class="cita-icono">
+                                <i class="bi bi-person-circle"></i>
+                            </div>
+
+                            <div class="cita-informacion">
+
+                                <strong>
+                                    Roberto Díaz
+                                </strong>
+
+                                <span>
+                                    Revisión de resultados
+                                </span>
+
+                                <small>
+                                    17 de junio · 10:30 h
+                                </small>
+
+                            </div>
+
+                            <div class="cita-acciones">
+
+                                <span class="estado-cita">
+                                    Confirmada
+                                </span>
+
+                                <a
+                                    href="https://raulavm.somos4a.org/citasWeb/datosPaciente.html"
+                                    class="btn-paciente"
+                                >
+                                    Ver datos del paciente
+                                    <i class="bi bi-arrow-right"></i>
+                                </a>
+
+                            </div>
+
+                        </div>
+
+                        <div
+                            class="cita"
+                            data-paciente="María Hernández"
+                            data-fecha="2026-06-17"
+                        >
+
+                            <div class="cita-icono">
+                                <i class="bi bi-person-circle"></i>
+                            </div>
+
+                            <div class="cita-informacion">
+
+                                <strong>
+                                    María Hernández
+                                </strong>
+
+                                <span>
+                                    Seguimiento médico
+                                </span>
+
+                                <small>
+                                    17 de junio · 12:00 h
+                                </small>
+
+                            </div>
+
+                            <div class="cita-acciones">
+
+                                <span class="estado-cita">
+                                    Confirmada
+                                </span>
+
+                                <a
+                                    href="https://raulavm.somos4a.org/citasWeb/datosPaciente.html"
+                                    class="btn-paciente"
+                                >
+                                    Ver datos del paciente
+                                    <i class="bi bi-arrow-right"></i>
+                                </a>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <div class="sin-resultados" id="sinResultados">
+
+                        <i class="bi bi-search"></i>
+
+                        <strong>
+                            No se encontraron citas
+                        </strong>
+
+                        <span>
+                            Intenta cambiar el nombre del paciente o la fecha seleccionada.
+                        </span>
+
+                    </div>
+
+                </section>
+
+            </main>
+
+        </div>
+
+    </div>
+</div>
+
+<script>
+    const buscarPaciente = document.getElementById("buscarPaciente");
+    const filtrarFecha = document.getElementById("filtrarFecha");
+    const btnFiltrar = document.getElementById("btnFiltrar");
+    const btnLimpiar = document.getElementById("btnLimpiar");
+    const citas = document.querySelectorAll(".cita");
+    const contadorCitas = document.getElementById("contadorCitas");
+    const textoFiltro = document.getElementById("textoFiltro");
+    const sinResultados = document.getElementById("sinResultados");
+
+    function filtrarCitas() {
+
+        const paciente = buscarPaciente.value.trim().toLowerCase();
+        const fecha = filtrarFecha.value;
+        let encontradas = 0;
+
+        citas.forEach(function(cita) {
+
+            const nombrePaciente = cita.dataset.paciente.toLowerCase();
+            const fechaCita = cita.dataset.fecha;
+
+            const coincidePaciente =
+                paciente === "" ||
+                nombrePaciente.includes(paciente);
+
+            const coincideFecha =
+                fecha === "" ||
+                fechaCita === fecha;
+
+            if (coincidePaciente && coincideFecha) {
+
+                cita.classList.remove("oculta");
+                encontradas++;
+
+            } else {
+
+                cita.classList.add("oculta");
+
+            }
+
+        });
+
+        contadorCitas.textContent = encontradas;
+
+        if (paciente !== "" && fecha !== "") {
+
+            textoFiltro.textContent = "Filtrando por paciente y fecha";
+
+        } else if (paciente !== "") {
+
+            textoFiltro.textContent = "Filtrando por paciente";
+
+        } else if (fecha !== "") {
+
+            textoFiltro.textContent = "Filtrando por fecha";
+
+        } else {
+
+            textoFiltro.textContent = "Mostrando todas las citas";
+
+        }
+
+        if (encontradas === 0) {
+
+            sinResultados.style.display = "block";
+
+        } else {
+
+            sinResultados.style.display = "none";
+
+        }
+    }
+
+    function limpiarFiltros() {
+
+        buscarPaciente.value = "";
+        filtrarFecha.value = "";
+
+        citas.forEach(function(cita) {
+            cita.classList.remove("oculta");
+        });
+
+        contadorCitas.textContent = citas.length;
+        textoFiltro.textContent = "Mostrando todas las citas";
+        sinResultados.style.display = "none";
+    }
+
+    btnFiltrar.addEventListener("click", filtrarCitas);
+
+    btnLimpiar.addEventListener("click", limpiarFiltros);
+
+    buscarPaciente.addEventListener("input", filtrarCitas);
+
+    filtrarFecha.addEventListener("change", filtrarCitas);
+</script>
+
+</body>
+</html>

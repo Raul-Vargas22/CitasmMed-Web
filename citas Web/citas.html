@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Citas | CITASMED</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link href="assets/estilo.css" rel="stylesheet">
+</head>
+<body>
+    <div class="d-lg-flex min-vh-100">
+<aside class="menu-lateral bg-white border-end p-3">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <a href="empleado.html" class="marca d-flex align-items-center gap-2">
+                    <img src="assets/logo-oficial.webp" alt="Logo CITASMED">
+                    <strong>CITASMED</strong>
+                </a>
+                <button class="btn btn-outline-primary btn-sm d-lg-none" type="button"
+                        data-bs-toggle="collapse" data-bs-target="#menuEmpleado"
+                        aria-expanded="false" aria-controls="menuEmpleado">Menú</button>
+            </div>
+            <div class="collapse d-lg-block" id="menuEmpleado">
+                <div class="perfil rounded-3 p-3 mb-3">
+                    <div class="etiqueta">Perfil activo</div>
+                    <strong class="small">Personal de asistencia médica</strong>
+                </div>
+                <nav class="nav nav-pills flex-column gap-1">
+                    <a href="empleado.html" class="nav-link  py-2 px-3" >
+                        <i class="bi bi-house-door me-2"></i>Inicio
+                    </a>
+                    <a href="pacientes.html" class="nav-link  py-2 px-3" >
+                        <i class="bi bi-people me-2"></i>Gestión de pacientes
+                    </a>
+                    <a href="citas.html" class="nav-link active py-2 px-3" aria-current="page">
+                        <i class="bi bi-calendar3 me-2"></i>Gestión de citas
+                    </a>
+                    <a href="medicos.html" class="nav-link  py-2 px-3" >
+                        <i class="bi bi-heart-pulse me-2"></i>Médicos y horarios
+                    </a>
+                </nav>
+                <div class="border-top mt-5 pt-3">
+                    <div class="small text-secondary mb-3">CITASMED · Personal de asistencia médica</div>
+                    <div class="perfil rounded-3 p-2 small">
+                        <i class="bi bi-person-circle me-2"></i>Personal de asistencia médica
+                    </div>
+                </div>
+            </div>
+        </aside>
+<div class="flex-grow-1" style="min-width:0">
+            <header class="barra-superior bg-white border-bottom px-3 px-lg-4 py-3 d-flex justify-content-between align-items-center gap-2">
+                <span class="small text-secondary">Gestión de citas médicas</span>
+                <span class="badge rounded-pill text-primary bg-primary-subtle d-none d-md-inline">Personal de asistencia médica</span>
+            </header>
+            <main class="container-fluid contenido px-3 px-lg-4 py-4">
+                <a class="text-decoration-none small" href="empleado.html"><i class="bi bi-arrow-left me-1"></i>Regresar al panel</a>
+                <div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mt-3 mb-4">
+                    <div>
+                        <h1 class="h3 mb-1">Gestión de citas</h1>
+                        <p class="text-secondary mb-0">Consulta las citas registradas y organiza sus horarios.</p>
+                    </div>
+                    <button class="btn btn-primary" type="button" data-bs-toggle="modal" data-bs-target="#registrarCita">
+                        <i class="bi bi-plus-lg me-1"></i>Registrar cita
+                    </button>
+                </div>
+                <div class="card mb-3">
+                    <div class="card-body">
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label for="buscarCita" class="form-label">Buscar cita</label>
+                                <input id="buscarCita" type="search" class="form-control" placeholder="Paciente o médico">
+                            </div>
+                            <div class="col-md-3">
+                                <label for="estadoCita" class="form-label">Estado</label>
+                                <select id="estadoCita" class="form-select">
+                                    <option>Todos</option><option>Confirmada</option><option>Reprogramada</option><option>Cancelada</option>
+                                </select>
+                            </div>
+                            <div class="col-md-3">
+                                <label for="fechaCita" class="form-label">Fecha</label>
+                                <input id="fechaCita" type="date" class="form-control">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="card overflow-hidden">
+                    <div class="list-group list-group-flush">
+                        <div class="list-group-item p-3 fila-cita" data-fecha="2026-11-30" data-estado="confirmada">
+                            <div class="row g-3 align-items-center">
+                                <div class="col-lg-5">
+                                    <strong class="d-block">Dra. Elena Ramírez</strong>
+                                    <div class="text-secondary small">Medicina general · Ana López</div>
+                                    <span class="fw-semibold small">30 nov 2026 · 10:00</span>
+                                </div>
+                                <div class="col-lg-3"><span class="badge rounded-pill text-bg-primary">Confirmada</span></div>
+                                <div class="col-lg-4 d-flex gap-2 justify-content-lg-end flex-wrap">
+                                    <button type="button" class="btn btn-outline-secondary btn-sm" data-bs-toggle="modal" data-bs-target="#detalleCita1">Ver detalle</button>
+                                    <button type="button" class="btn btn-outline-primary btn-sm" data-bs-toggle="modal" data-bs-target="#reprogramarCita1">Reprogramar</button>
+                                    <button type="button" class="btn btn-outline-danger btn-sm" data-bs-toggle="modal" data-bs-target="#cancelarCita1">Cancelar</button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="list-group-item p-3 fila-cita" data-fecha="2026-12-01" data-estado="reprogramada">
+                            <div class="row g-3 align-items-center">
+                                <div class="col-lg-5">
+                                    <strong class="d-block">Dr. Luis Méndez</strong>
+                                    <div class="text-secondary small">Cardiología · Roberto Díaz</div>
+                                    <span class="fw-semibold small">01 dic 2026 · 11:00</span>
+                                </div>
+                                <div class="col-lg-3"><span class="badge rounded-pill text-bg-warning">Reprogramada</span></div>
+                                <div class="col-lg-4 d-flex gap-2 justify-content-lg-end flex-wrap">
+                                    <button type="button" class="btn btn-outline-secondary btn-sm" data-bs-toggle="modal" data-bs-target="#detalleCita2">Ver detalle</button>
+                                    <button type="button" class="btn btn-outline-primary btn-sm" data-bs-toggle="modal" data-bs-target="#reprogramarCita2">Reprogramar</button>
+                                    <button type="button" class="btn btn-outline-danger btn-sm" data-bs-toggle="modal" data-bs-target="#cancelarCita2">Cancelar</button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="list-group-item p-3 fila-cita" data-fecha="2026-12-02" data-estado="confirmada">
+                            <div class="row g-3 align-items-center">
+                                <div class="col-lg-5">
+                                    <strong class="d-block">Dr. Carlos Sánchez</strong>
+                                    <div class="text-secondary small">Pediatría · María Hernández</div>
+                                    <span class="fw-semibold small">02 dic 2026 · 12:00</span>
+                                </div>
+                                <div class="col-lg-3"><span class="badge rounded-pill text-bg-primary">Confirmada</span></div>
+                                <div class="col-lg-4 d-flex gap-2 justify-content-lg-end flex-wrap">
+                                    <button type="button" class="btn btn-outline-secondary btn-sm" data-bs-toggle="modal" data-bs-target="#detalleCita3">Ver detalle</button>
+                                    <button type="button" class="btn btn-outline-primary btn-sm" data-bs-toggle="modal" data-bs-target="#reprogramarCita3">Reprogramar</button>
+                                    <button type="button" class="btn btn-outline-danger btn-sm" data-bs-toggle="modal" data-bs-target="#cancelarCita3">Cancelar</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+    <div class="modal fade" id="registrarCita" tabindex="-1" aria-labelledby="tituloCita" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2 class="modal-title fs-5" id="tituloCita">Registrar cita</h2>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="mb-3"><label class="form-label">Paciente</label><select class="form-select"><option>Seleccionar paciente</option><option>Ana López</option><option>Roberto Díaz</option><option>María Hernández</option></select></div>
+                    <div class="mb-3"><label class="form-label">Médico</label><select class="form-select"><option>Seleccionar médico</option><option>Dra. Elena Ramírez</option><option>Dr. Luis Méndez</option><option>Dr. Carlos Sánchez</option></select></div>
+                    <div class="row g-3 mb-3">
+                        <div class="col-sm-6"><label class="form-label">Fecha</label><input class="form-control fecha-agenda" type="date" required></div>
+                        <div class="col-sm-6"><label class="form-label">Horario</label><select class="form-select horario-agenda" disabled><option value="">Seleccionar horario</option><option value="09:00">09:00</option><option value="10:00">10:00</option><option value="11:00">11:00</option></select></div>
+                    </div>
+                    <div><label class="form-label">Motivo de la consulta</label><textarea class="form-control" rows="2"></textarea></div>
+                </div>
+                <div class="modal-footer">
+                    <button class="btn btn-outline-secondary" type="button" data-bs-dismiss="modal">Cancelar</button>
+                    <button class="btn btn-primary" type="button" disabled>Guardar (pendiente)</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="modal fade" id="detalleCita1" tabindex="-1" aria-labelledby="detalleTitulo1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered"><div class="modal-content">
+            <div class="modal-header"><h2 class="modal-title fs-5" id="detalleTitulo1">Detalle de cita</h2><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button></div>
+            <div class="modal-body">
+                <p><strong>Paciente:</strong> Ana López</p>
+                <p><strong>Médico:</strong> Dra. Elena Ramírez</p>
+                <p><strong>Especialidad:</strong> Medicina general</p>
+                <p><strong>Fecha y hora:</strong> 30 nov 2026 · 10:00</p>
+                <p class="mb-0"><strong>Estado:</strong> Confirmada</p>
+            </div>
+            <div class="modal-footer"><button class="btn btn-secondary" type="button" data-bs-dismiss="modal">Cerrar</button></div>
+        </div></div>
+    </div>
+    <div class="modal fade" id="reprogramarCita1" tabindex="-1" aria-labelledby="reprogramarTitulo1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered"><div class="modal-content">
+            <div class="modal-header"><h2 class="modal-title fs-5" id="reprogramarTitulo1">Reprogramar cita</h2><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button></div>
+            <div class="modal-body">
+                <p class="text-secondary small">Paciente: Ana López</p>
+                <div class="mb-3"><label class="form-label">Nueva fecha</label><input type="date" class="form-control fecha-agenda" required></div>
+                <div><label class="form-label">Horario</label><select class="form-select horario-agenda" disabled><option value="">Seleccionar horario</option><option value="09:00">09:00</option><option value="10:00">10:00</option><option value="11:00">11:00</option></select></div>
+            </div>
+            <div class="modal-footer"><button class="btn btn-outline-secondary" type="button" data-bs-dismiss="modal">Cerrar</button><button class="btn btn-primary" type="button" disabled>Guardar (pendiente)</button></div>
+        </div></div>
+    </div>
+    <div class="modal fade" id="cancelarCita1" tabindex="-1" aria-labelledby="cancelarTitulo1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered"><div class="modal-content">
+            <div class="modal-header"><h2 class="modal-title fs-5" id="cancelarTitulo1">Cancelar cita</h2><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button></div>
+            <div class="modal-body">¿Deseas cancelar la cita de <strong>Ana López</strong>? Esta acción necesitará confirmación en PHP.</div>
+            <div class="modal-footer"><button class="btn btn-outline-secondary" type="button" data-bs-dismiss="modal">Cerrar</button><button class="btn btn-danger" type="button" disabled>Confirmar (pendiente)</button></div>
+        </div></div>
+    </div>
+    <div class="modal fade" id="detalleCita2" tabindex="-1" aria-labelledby="detalleTitulo2" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered"><div class="modal-content">
+            <div class="modal-header"><h2 class="modal-title fs-5" id="detalleTitulo2">Detalle de cita</h2><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button></div>
+            <div class="modal-body">
+                <p><strong>Paciente:</strong> Roberto Díaz</p>
+                <p><strong>Médico:</strong> Dr. Luis Méndez</p>
+                <p><strong>Especialidad:</strong> Cardiología</p>
+                <p><strong>Fecha y hora:</strong> 01 dic 2026 · 11:00</p>
+                <p class="mb-0"><strong>Estado:</strong> Reprogramada</p>
+            </div>
+            <div class="modal-footer"><button class="btn btn-secondary" type="button" data-bs-dismiss="modal">Cerrar</button></div>
+        </div></div>
+    </div>
+    <div class="modal fade" id="reprogramarCita2" tabindex="-1" aria-labelledby="reprogramarTitulo2" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered"><div class="modal-content">
+            <div class="modal-header"><h2 class="modal-title fs-5" id="reprogramarTitulo2">Reprogramar cita</h2><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button></div>
+            <div class="modal-body">
+                <p class="text-secondary small">Paciente: Roberto Díaz</p>
+                <div class="mb-3"><label class="form-label">Nueva fecha</label><input type="date" class="form-control fecha-agenda" required></div>
+                <div><label class="form-label">Horario</label><select class="form-select horario-agenda" disabled><option value="">Seleccionar horario</option><option value="09:00">09:00</option><option value="10:00">10:00</option><option value="11:00">11:00</option></select></div>
+            </div>
+            <div class="modal-footer"><button class="btn btn-outline-secondary" type="button" data-bs-dismiss="modal">Cerrar</button><button class="btn btn-primary" type="button" disabled>Guardar (pendiente)</button></div>
+        </div></div>
+    </div>
+    <div class="modal fade" id="cancelarCita2" tabindex="-1" aria-labelledby="cancelarTitulo2" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered"><div class="modal-content">
+            <div class="modal-header"><h2 class="modal-title fs-5" id="cancelarTitulo2">Cancelar cita</h2><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button></div>
+            <div class="modal-body">¿Deseas cancelar la cita de <strong>Roberto Díaz</strong>? Esta acción necesitará confirmación en PHP.</div>
+            <div class="modal-footer"><button class="btn btn-outline-secondary" type="button" data-bs-dismiss="modal">Cerrar</button><button class="btn btn-danger" type="button" disabled>Confirmar (pendiente)</button></div>
+        </div></div>
+    </div>
+    <div class="modal fade" id="detalleCita3" tabindex="-1" aria-labelledby="detalleTitulo3" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered"><div class="modal-content">
+            <div class="modal-header"><h2 class="modal-title fs-5" id="detalleTitulo3">Detalle de cita</h2><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button></div>
+            <div class="modal-body">
+                <p><strong>Paciente:</strong> María Hernández</p>
+                <p><strong>Médico:</strong> Dr. Carlos Sánchez</p>
+                <p><strong>Especialidad:</strong> Pediatría</p>
+                <p><strong>Fecha y hora:</strong> 02 dic 2026 · 12:00</p>
+                <p class="mb-0"><strong>Estado:</strong> Confirmada</p>
+            </div>
+            <div class="modal-footer"><button class="btn btn-secondary" type="button" data-bs-dismiss="modal">Cerrar</button></div>
+        </div></div>
+    </div>
+    <div class="modal fade" id="reprogramarCita3" tabindex="-1" aria-labelledby="reprogramarTitulo3" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered"><div class="modal-content">
+            <div class="modal-header"><h2 class="modal-title fs-5" id="reprogramarTitulo3">Reprogramar cita</h2><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button></div>
+            <div class="modal-body">
+                <p class="text-secondary small">Paciente: María Hernández</p>
+                <div class="mb-3"><label class="form-label">Nueva fecha</label><input type="date" class="form-control fecha-agenda" required></div>
+                <div><label class="form-label">Horario</label><select class="form-select horario-agenda" disabled><option value="">Seleccionar horario</option><option value="09:00">09:00</option><option value="10:00">10:00</option><option value="11:00">11:00</option></select></div>
+            </div>
+            <div class="modal-footer"><button class="btn btn-outline-secondary" type="button" data-bs-dismiss="modal">Cerrar</button><button class="btn btn-primary" type="button" disabled>Guardar (pendiente)</button></div>
+        </div></div>
+    </div>
+    <div class="modal fade" id="cancelarCita3" tabindex="-1" aria-labelledby="cancelarTitulo3" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered"><div class="modal-content">
+            <div class="modal-header"><h2 class="modal-title fs-5" id="cancelarTitulo3">Cancelar cita</h2><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button></div>
+            <div class="modal-body">¿Deseas cancelar la cita de <strong>María Hernández</strong>? Esta acción necesitará confirmación en PHP.</div>
+            <div class="modal-footer"><button class="btn btn-outline-secondary" type="button" data-bs-dismiss="modal">Cerrar</button><button class="btn btn-danger" type="button" disabled>Confirmar (pendiente)</button></div>
+        </div></div>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="assets/fechas.js"></script>
+    <script src="assets/busquedas.js"></script>
+</body>
+</html>

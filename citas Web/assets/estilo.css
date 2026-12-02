@@ -1,0 +1,105 @@
+/* Colores y ajustes del modulo empleado */
+:root {
+    --azul: #2f80b7;
+    --azul-oscuro: #244a63;
+    --fondo: #f3f8fc;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: var(--fondo);
+    color: var(--azul-oscuro);
+}
+
+.menu-lateral {
+    width: 210px;
+    min-height: 100vh;
+    flex-shrink: 0;
+}
+
+.marca {
+    color: var(--azul-oscuro);
+    text-decoration: none;
+}
+
+.marca img {
+    width: 46px;
+    height: 46px;
+    object-fit: contain;
+}
+
+.perfil, .nav-pills .nav-link.active {
+    background-color: #e6f1f9;
+    color: #2b729b;
+}
+
+.nav-pills .nav-link {
+    color: #61798a;
+    border-radius: 8px;
+}
+
+.nav-pills .nav-link:hover {
+    background-color: #f1f7fb;
+}
+
+.btn-primary {
+    background-color: var(--azul);
+    border-color: var(--azul);
+}
+
+.btn-primary:hover {
+    background-color: #256b9b;
+    border-color: #256b9b;
+}
+
+.card {
+    border: 1px solid #dee8ef;
+    border-radius: 12px;
+}
+
+.enlace-tarjeta {
+    color: var(--azul);
+}
+
+.enlace-tarjeta:hover {
+    border-color: #92bdd8;
+    background-color: #fbfdff;
+}
+
+.texto-azul {
+    color: var(--azul);
+}
+
+.etiqueta {
+    font-size: 11px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: #5e94b5;
+    font-weight: bold;
+}
+
+.barra-superior {
+    min-height: 65px;
+}
+
+.contenido {
+    max-width: 1320px;
+}
+
+.form-control:focus, .form-select:focus {
+    border-color: #77b1d3;
+    box-shadow: 0 0 0 .2rem rgba(47,128,183,.12);
+}
+
+@media (max-width: 991px) {
+    .menu-lateral {
+        width: 100%;
+        min-height: auto;
+    }
+}
+
+
+.badge.bg-primary-subtle {
+    white-space: nowrap;
+    font-size: 12px;
+}
