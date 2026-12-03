@@ -1,7 +1,9 @@
+
 <?php
 
 header("Content-Type: application/json; charset=UTF-8");
 header("Cache-Control: no-store");
+
 if (session_status() === PHP_SESSION_NONE) {
     session_start();
 }
@@ -40,18 +42,7 @@ if ($tipo === "Médico" || $tipo === "Medico" || $tipo === "Doctor") {
     exit;
 }
 
-$sql = "SELECT
-            id_usuario,
-            nombre,
-            apellidos,
-            correo,
-            contrasena,
-            rol
-        FROM usuarios
-        WHERE correo = ?
-        AND rol = ?
-        AND estado = 1
-        LIMIT 1";
+$sql = "SELECT id_usuario, nombre, apellidos, correo, contrasena, rol FROM usuarios WHERE correo = ? AND rol = ? AND estado = 1 LIMIT 1";
 
 $stmt = mysqli_prepare($conn, $sql);
 
@@ -173,7 +164,7 @@ if ($rol === "paciente") {
     $respuesta["id_paciente"] = (int)$paciente["id_paciente"];
 
     $respuesta["pagina_inicio"] =
-        "https://raulavm.somos4a.org/citasWeb/paciente/inicio.php";
+        "https://raulavm.somos4a.org/citasWeb/inicio.php";
 }
 
 if ($rol === "administrador") {
