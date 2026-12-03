@@ -2,15 +2,11 @@
 
 header("Content-Type: application/json; charset=UTF-8");
 header("Cache-Control: no-store");
-header("Access-Control-Allow-Origin: *");
-header("Access-Control-Allow-Methods: POST, OPTIONS");
-header("Access-Control-Allow-Headers: Content-Type");
-
-if ($_SERVER["REQUEST_METHOD"] === "OPTIONS") {
-    exit;
+if (session_status() === PHP_SESSION_NONE) {
+    session_start();
 }
 
-require_once "config/conexion.php";
+require_once __DIR__ . "/config/conexion.php";
 
 $tipo = trim($_POST["tipo"] ?? "");
 $correo = trim($_POST["correo"] ?? "");
@@ -132,8 +128,52 @@ if ($rol === "medico") {
 }
 
 if ($rol === "paciente") {
+
+    $idUsuario = (int)$usuario["id_usuario"];
+
+    $sql = "SELECT id_paciente
+            FROM pacientes
+            WHERE id_usuario = ?
+            LIMIT 1";
+
+    $stmt = mysqli_prepare($conn, $sql);
+
+    if (!$stmt) {
+        echo json_encode([
+            "exito" => false,
+            "mensaje" => "No se pudo consultar el paciente"
+        ], JSON_UNESCAPED_UNICODE);
+        exit;
+    }
+
+    mysqli_stmt_bind_param($stmt, "i", $idUsuario);
+    mysqli_stmt_execute($stmt);
+
+    $resultado = mysqli_stmt_get_result($stmt);
+    $paciente = mysqli_fetch_assoc($resultado);
+
+    mysqli_stmt_close($stmt);
+
+    if (!$paciente) {
+        echo json_encode([
+            "exito" => false,
+            "mensaje" => "No se encontró el registro del paciente"
+        ], JSON_UNESCAPED_UNICODE);
+        exit;
+    }
+
+    session_regenerate_id(true);
+
+    $_SESSION["id_usuario"] = $idUsuario;
+    $_SESSION["id_paciente"] = (int)$paciente["id_paciente"];
+    $_SESSION["nombre"] = $usuario["nombre"];
+    $_SESSION["apellidos"] = $usuario["apellidos"];
+    $_SESSION["rol"] = "paciente";
+
+    $respuesta["id_paciente"] = (int)$paciente["id_paciente"];
+
     $respuesta["pagina_inicio"] =
-        "https://raulavm.somos4a.org/citasWeb/menu-paciente.html";
+        "https://raulavm.somos4a.org/citasWeb/paciente/inicio.php";
 }
 
 if ($rol === "administrador") {
