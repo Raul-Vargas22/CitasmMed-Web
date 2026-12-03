@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CITASMED - Panel de Administrador</title>
+    <!-- Vinculación correcta a Bootstrap 5 Local -->
+    <link rel="stylesheet" href="./bootstrap-5.0.2-dist/css/bootstrap.min.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons para los íconos del menú y tarjetas -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+</head>
+<body class="bg-light d-flex flex-column min-vh-100">
+
+    <!-- Contenedor Principal con Layout de Sidebar + Contenido -->
+    <div class="d-flex flex-grow-1">
+
+        <!-- Sidebar Izquierdo (Navegación y Perfil) -->
+        <aside class="bg-white border-end d-flex flex-column justify-content-between p-3" style="width: 260px; min-height: 100vh;">
+            <div>
+                <!-- Logo de la Clínica -->
+                <div class="d-flex align-items-center gap-2 px-2 py-2 mb-3">
+                    <i class="bi bi-heart-pulse-fill text-danger fs-3"></i>
+                    <span class="fw-bold fs-5" style="color: #0f3d5e;">CITASMED</span>
+                </div>
+
+                <!-- Caja de Perfil Activo -->
+                <div class="bg-light rounded-3 p-3 mb-4 border-0" style="background-color: #f1f5f9 !important;">
+                    <small class="text-uppercase text-muted fw-bold d-block" style="font-size: 0.7rem; letter-spacing: 0.5px;">PERFIL ACTIVO</small>
+                    <span class="fw-bold text-dark" id="perfil-activo-rol">Administrador</span>
+                </div>
+
+                <!-- Menú de Navegación Lateral -->
+                <nav>
+                    <ul class="nav flex-column gap-1">
+                        <li class="nav-item">
+                            <a class="nav-link active fw-bold rounded-3 d-flex align-items-center gap-2 py-2 px-3" href="menuAdmin.html" style="background-color: #e6f0fa; color: #0f4c81;">
+                                <i class="bi bi-house"></i> Inicio
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link text-secondary rounded-3 d-flex align-items-center gap-2 py-2 px-3" href="gestionMed.html">
+                                <i class="bi bi-heart-pulse"></i> Gestión de médicos
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link text-secondary rounded-3 d-flex align-items-center gap-2 py-2 px-3" href="especialidades-horarios.html">
+                                <i class="bi bi-clock"></i> Especialidades y horarios
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link text-secondary rounded-3 d-flex align-items-center gap-2 py-2 px-3" href="usuarios-permisos.html">
+                                <i class="bi bi-people"></i> Usuarios y permisos
+                            </a>
+                        </li>
+                    </ul>
+                </nav>
+            </div>
+
+            <!-- Parte Inferior del Sidebar (Cerrar sesión y Usuario) -->
+            <div class="border-top pt-3">
+                <a href="index.html" id="btn-cerrar-sesion" class="nav-link text-secondary d-flex align-items-center gap-2 px-2 mb-3">
+                    <i class="bi bi-box-arrow-left"></i> Cerrar sesión
+                </a>
+
+                <div class="d-flex align-items-center gap-2 p-2 rounded-3" style="background-color: #f1f5f9;">
+                    <div id="usuario-iniciales" class="rounded-circle d-flex align-items-center justify-content-center fw-bold" style="width: 38px; height: 38px; background-color: #dbeafe; color: #1e40af; font-size: 0.85rem;">
+                        AD
+                    </div>
+                    <div class="lh-sm">
+                        <div id="usuario-nombre" class="fw-bold text-dark" style="font-size: 0.9rem;">Nombre usuario</div>
+                        <small id="usuario-rol" class="text-muted" style="font-size: 0.75rem;">Administrador</small>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Columna Derecha (Header Superior + Main Content) -->
+        <div class="flex-grow-1 d-flex flex-column" style="background-color: #f8fafc;">
+
+            <!-- Header Superior -->
+            <header class="bg-white border-bottom py-3 px-4">
+                <div class="d-flex justify-content-between align-items-center">
+                    <span class="text-muted small">Clínica Sagrado Corazón &middot; Gestión de citas médicas</span>
+                    <div class="d-flex align-items-center gap-2">
+                        <span class="badge rounded-pill px-3 py-2 fw-semibold" style="background-color: #e6f0fa; color: #0f4c81;">
+                            Administrador
+                        </span>
+                        <div class="rounded-circle" style="width: 30px; height: 30px; background-color: #e2e8f0;"></div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Main Container -->
+            <main class="container-fluid p-4 p-lg-5 flex-grow-1">
+
+                <!-- Encabezado de Sección -->
+                <section class="mb-4">
+                    <small class="text-uppercase fw-bold d-block mb-1" style="color: #2b6cb0; font-size: 0.75rem; letter-spacing: 0.5px;">
+                        PANEL DE ADMINISTRADOR
+                    </small>
+                    <a href="gestionMed.html#registrarMedico" class="btn btn-primary"><i class="bi bi-plus-lg me-1"></i>Registrar medico</a>
+                    <h1 class="h2 fw-bold mb-1" style="color: #0f3d5e;">Administración del sistema</h1>
+                    <p class="text-muted mb-0">Funciones disponibles de acuerdo con el tipo de usuario.</p>
+                </section>
+
+                <!-- Sección 1: Tarjetas de Estadísticas (3 columnas) -->
+                <section class="row g-3 mb-5">
+                    <!-- Tarjeta 1 -->
+                    <div class="col-md-4">
+                        <div class="card border rounded-4 shadow-sm p-3 bg-white">
+                            <div class="d-flex align-items-center gap-3">
+                                <i class="bi bi-calendar-event fs-4" style="color: #1e6091;"></i>
+                                <div>
+                                    <h2 class="h4 fw-bold mb-0 text-dark">8</h2>
+                                    <small class="text-muted">Citas activas</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Tarjeta 2 -->
+                    <div class="col-md-4">
+                        <div class="card border rounded-4 shadow-sm p-3 bg-white">
+                            <div class="d-flex align-items-center gap-3">
+                                <i class="bi bi-calendar-check fs-4" style="color: #1e6091;"></i>
+                                <div>
+                                    <h2 class="h4 fw-bold mb-0 text-dark">4</h2>
+                                    <small class="text-muted">Médicos registrados</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Tarjeta 3 -->
+                    <div class="col-md-4">
+                        <div class="card border rounded-4 shadow-sm p-3 bg-white">
+                            <div class="d-flex align-items-center gap-3">
+                                <i class="bi bi-calendar2-week fs-4" style="color: #1e6091;"></i>
+                                <div>
+                                    <h2 class="h4 fw-bold mb-0 text-dark">4</h2>
+                                    <small class="text-muted">Especialidades</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Sección 2: Funciones Disponibles (3 botones/tarjetas) -->
+                <section>
+                    <h2 class="h5 fw-bold mb-3" style="color: #0f3d5e;">Funciones disponibles</h2>
+                    <div class="row g-3">
+                        <!-- Opción 1 -->
+                        <div class="col-md-4">
+                            <a href="gestionMed.html" class="card border rounded-4 shadow-sm p-3 bg-white text-decoration-none text-dark">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <div class="d-flex align-items-center gap-2">
+                                        <i class="bi bi-heart-pulse fs-5" style="color: #1e6091;"></i>
+                                        <span class="fw-semibold" style="color: #0f3d5e;">Gestión de médicos</span>
+                                    </div>
+                                    <i class="bi bi-chevron-right text-muted"></i>
+                                </div>
+                            </a>
+                        </div>
+
+                        <!-- Opción 2 -->
+                        <div class="col-md-4">
+                            <a href="especialidades-horarios.html" class="card border rounded-4 shadow-sm p-3 bg-white text-decoration-none text-dark">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <div class="d-flex align-items-center gap-2">
+                                        <i class="bi bi-clock fs-5" style="color: #1e6091;"></i>
+                                        <span class="fw-semibold" style="color: #0f3d5e;">Especialidades y horarios</span>
+                                    </div>
+                                    <i class="bi bi-chevron-right text-muted"></i>
+                                </div>
+                            </a>
+                        </div>
+
+                        <!-- Opción 3 -->
+                        <div class="col-md-4">
+                            <a href="usuarios-permisos.html" class="card border rounded-4 shadow-sm p-3 bg-white text-decoration-none text-dark">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <div class="d-flex align-items-center gap-2">
+                                        <i class="bi bi-people fs-5" style="color: #1e6091;"></i>
+                                        <span class="fw-semibold" style="color: #0f3d5e;">Usuarios y permisos</span>
+                                    </div>
+                                    <i class="bi bi-chevron-right text-muted"></i>
+                                </div>
+                            </a>
+                        </div>
+                    </div>
+                </section>
+
+            </main>
+        </div>
+    </div>
+    <!-- JS de Bootstrap -->
+    <script src="./bootstrap-5.0.2-dist/js/bootstrap.bundle.min.js"></script> 
+     <!-- Control de sesión y rol conectado a login.php -->
+    <script>
+        document.addEventListener("DOMContentLoaded", async function () {
+        
+        // Intentar leer sesión desde sessionStorage o desde el objeto guardado en localStorage
+        let datosLocal = {};
+        try {
+            datosLocal = JSON.parse(localStorage.getItem("usuarioCitasMed") || "{}");
+        } catch {
+            datosLocal = {};
+        }
+
+        const idUsuario = sessionStorage.getItem("id_usuario") || datosLocal.id_usuario || "";
+        const rol = (sessionStorage.getItem("rol") || datosLocal.rol || "").toLowerCase().trim();
+        const nombre = sessionStorage.getItem("nombre") || datosLocal.nombre || "";
+        const apellidos = sessionStorage.getItem("apellidos") || datosLocal.apellidos || "";
+
+        if (!idUsuario || rol !== "medico" || !idMedico) {
+
+            window.location.href =
+                "https://raulavm.somos4a.org/citasWeb/index.html";
+
+            return;
+        }
+        
+        if (!idUsuario || rol !== "administrador") {
+            window.location.href = URL_LOGIN;
+            return;
+        }
+
+        const nombreCompleto = (nombre + " " + apellidos).trim();
+        const elNombreUsuario = document.getElementById("usuario-nombre");
+        if (elNombreUsuario && nombreCompleto !== "") {
+            elNombreUsuario.textContent = nombreCompleto;
+        }
+
+        const elUsuarioInicial = document.getElementById("usuario-iniciales");
+        if (elUsuarioInicial && nombreCompleto !== "") {
+            let iniciales = "";
+            if (nombre) iniciales += nombre.charAt(0);
+            if (apellidos) iniciales += apellidos.charAt(0);
+            elUsuarioInicial.textContent = iniciales.toUpperCase();
+        }
+
+        async function cargarEstadisticasAdmin() {
+            try {
+                const [resCitas, resMedicos, resEspecialidades] = await Promise.all([
+                    fetch(`${API_BASE}/obtener_citas.php`, { cache: "no-store" }),
+                    fetch(`${API_BASE}/obtener_medico.php`, { cache: "no-store" }),
+                    fetch(`${API_BASE}/obtener_especialidades.php`, { cache: "no-store" })
+                ]);
+
+                const dataCitas = await resCitas.json();
+                const dataMedicos = await resMedicos.json();
+                const dataEspecialidades = await resEspecialidades.json();
+
+                const listaCitas = Array.isArray(dataCitas)
+                    ? dataCitas
+                    : (dataCitas.citas || dataCitas.datos || []);
+
+                const listaMedicos = Array.isArray(dataMedicos)
+                    ? dataMedicos
+                    : (dataMedicos.medicos || dataMedicos.datos || []);
+
+                const listaEspecialidades = Array.isArray(dataEspecialidades)
+                    ? dataEspecialidades
+                    : (dataEspecialidades.especialidades || dataEspecialidades.datos || []);
+
+                const elTotalCitas = document.getElementById("totalCitas");
+                const elTotalMedicos = document.getElementById("totalMedicos");
+                const elTotalEspecialidades = document.getElementById("totalEspecialidades");
+
+                if (elTotalCitas) elTotalCitas.textContent = listaCitas.length;
+                if (elTotalMedicos) elTotalMedicos.textContent = listaMedicos.length;
+                if (elTotalEspecialidades) elTotalEspecialidades.textContent = listaEspecialidades.length;
+            } catch (error) {
+                console.error("No se pudieron cargar las estadísticas del administrador:", error);
+            }
+        }
+
+        await cargarEstadisticasAdmin();
+        setInterval(cargarEstadisticasAdmin, 15000);
+    });
+
+    const btnCerrarSesion = document.getElementById("btn-cerrar-sesion");
+    if (btnCerrarSesion) {
+        btnCerrarSesion.addEventListener("click", function (event) {
+            event.preventDefault();
+            sessionStorage.clear();
+            localStorage.removeItem("usuarioCitasMed");
+            window.location.href = "https://raulavm.somos4a.org/citasWeb/index.html";
+        });
+    }
+    </script>
+</body>
+</html>

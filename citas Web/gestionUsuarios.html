@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CITASMED - Usuarios y permisos</title>
+    <!-- Vinculación correcta a Bootstrap 5 Local -->
+    <link rel="stylesheet" href="./bootstrap-5.0.2-dist/css/bootstrap.min.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons para los íconos del menú -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+</head>
+<body class="bg-light d-flex flex-column min-vh-100">
+
+    <!-- Contenedor Principal con Layout de Sidebar + Contenido -->
+    <div class="d-flex flex-grow-1">
+
+        <!-- Sidebar Izquierdo (Navegación y Perfil) -->
+        <aside class="bg-white border-end d-flex flex-column justify-content-between p-3" style="width: 260px; min-height: 100vh;">
+            <div>
+                <!-- Logo de la Clínica -->
+                <div class="d-flex align-items-center gap-2 px-2 py-2 mb-3">
+                    <i class="bi bi-heart-pulse-fill text-danger fs-3"></i>
+                    <span class="fw-bold fs-5" style="color: #0f3d5e;">CITASMED</span>
+                </div>
+
+                <!-- Caja de Perfil Activo -->
+                <div class="rounded-3 p-3 mb-4 border-0" style="background-color: #f1f5f9;">
+                    <small class="text-uppercase text-muted fw-bold d-block" style="font-size: 0.7rem; letter-spacing: 0.5px;">PERFIL ACTIVO</small>
+                    <span class="fw-bold text-dark">Administrador</span>
+                </div>
+
+                <!-- Menú de Navegación Lateral -->
+                <nav>
+                    <ul class="nav flex-column gap-1">
+                        <li class="nav-item">
+                            <a href="menuAdmin.html" class="nav-link text-secondary rounded-3 d-flex align-items-center gap-2 py-2 px-3" href="menuAdmin.html">
+                                <i class="bi bi-house"></i> Inicio
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="gestionMed.html" class="nav-link text-secondary rounded-3 d-flex align-items-center gap-2 py-2 px-3" href="gestionMed.html">
+                                <i class="bi bi-heart-pulse"></i> Gestión de médicos
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="gestionEspecHor.html" class="nav-link text-secondary rounded-3 d-flex align-items-center gap-2 py-2 px-3" href="especialidades-horarios.html">
+                                <i class="bi bi-clock"></i> Especialidades y horarios
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="gestionUsuarios.html" class="nav-link active fw-bold rounded-3 d-flex align-items-center gap-2 py-2 px-3" href="usuarios-permisos.html" style="background-color: #e6f0fa; color: #0f4c81;">
+                                <i class="bi bi-people"></i> Usuarios y permisos
+                            </a>
+                        </li>
+                    </ul>
+                </nav>
+            </div>
+
+            <!-- Parte Inferior del Sidebar (Cerrar sesión y Usuario) -->
+            <div class="border-top pt-3">
+                <a href="#" id="btn-cerrar-sesion" class="nav-link text-secondary d-flex align-items-center gap-2 px-2 mb-3">
+                    <i class="bi bi-box-arrow-left"></i> Cerrar sesión
+                </a>
+
+                <div class="d-flex align-items-center gap-2 p-2 rounded-3" style="background-color: #f1f5f9;">
+                    <div id="usuario-iniciales" class="rounded-circle d-flex align-items-center justify-content-center fw-bold" style="width: 38px; height: 38px; background-color: #dbeafe; color: #1e40af; font-size: 0.85rem;">
+                        AD
+                    </div>
+                    <div class="lh-sm">
+                        <div id="usuario-nombre" class="fw-bold text-dark" style="font-size: 0.9rem;">Nombre usuario</div>
+                        <small class="text-muted" style="font-size: 0.75rem;">Administrador</small>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Columna Derecha (Header Superior + Main Content) -->
+        <div class="flex-grow-1 d-flex flex-column" style="background-color: #f8fafc;">
+
+            <!-- Header Superior -->
+            <header class="bg-white border-bottom py-3 px-4">
+                <div class="d-flex justify-content-between align-items-center">
+                    <span class="text-muted small">Clínica Sagrado Corazón &middot; Gestión de citas médicas</span>
+                    <div class="d-flex align-items-center gap-2">
+                        <span class="badge rounded-pill px-3 py-2 fw-semibold" style="background-color: #e6f0fa; color: #0f4c81;">
+                            Administrador
+                        </span>
+                        <div class="rounded-circle" style="width: 30px; height: 30px; background-color: #e2e8f0;"></div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Main Container -->
+            <main class="container-fluid p-4 p-lg-5 flex-grow-1">
+
+                <!-- Encabezado de Sección y Botón de Registro -->
+                <section class="mb-4">
+                    <a href="menuAdmin.html" class="text-decoration-none fw-semibold d-inline-flex align-items-center gap-1 mb-2" style="color: #2b6cb0; font-size: 0.9rem;">
+                        <i class="bi bi-arrow-left"></i> Regresar al panel
+                    </a>
+                    <div class="d-flex flex-wrap justify-content-between align-items-center gap-3">
+                        <div>
+                            <h1 class="h2 fw-bold mb-1" style="color: #0f3d5e;">Usuarios y permisos</h1>
+                            <p class="text-muted mb-0">Funciones disponibles según el tipo de usuario.</p>
+                        </div>
+                        <button type="button" class="btn text-white fw-semibold px-3 py-2 rounded-3" style="background-color: #3685b5;" data-bs-toggle="modal" data-bs-target="#modalRegistrarUsuario">
+                            <i class="bi bi-plus-lg me-1"></i> Registrar usuario
+                        </button>
+                    </div>
+                </section>
+
+                <!-- Alertas de error -->
+                <div id="alerta-usuarios" class="alert alert-danger d-none rounded-3" role="alert"></div>
+
+                <!-- Grid de Perfiles de Usuario (2 columnas) -->
+                <section class="row g-3 mb-5">
+                    <div class="col-md-6">
+                        <div class="card border rounded-4 shadow-sm p-4 bg-white h-100">
+                            <div class="d-flex justify-content-between align-items-start mb-2">
+                                <h2 class="h6 fw-bold mb-0" style="color: #0f3d5e;">Paciente</h2>
+                                <span class="badge rounded-pill px-3 py-1 fw-semibold" style="background-color: #e6f0fa; color: #0f4c81;">
+                                    Activo
+                                </span>
+                            </div>
+                            <p class="text-muted small mb-0">Permisos correspondientes a las funciones establecidas para este perfil.</p>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6">
+                        <div class="card border rounded-4 shadow-sm p-4 bg-white h-100">
+                            <div class="d-flex justify-content-between align-items-start mb-2">
+                                <h2 class="h6 fw-bold mb-0" style="color: #0f3d5e;">Personal de asistencia médica</h2>
+                                <span class="badge rounded-pill px-3 py-1 fw-semibold" style="background-color: #e6f0fa; color: #0f4c81;">
+                                    Activo
+                                </span>
+                            </div>
+                            <p class="text-muted small mb-0">Permisos correspondientes a las funciones establecidas para este perfil.</p>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6">
+                        <div class="card border rounded-4 shadow-sm p-4 bg-white h-100">
+                            <div class="d-flex justify-content-between align-items-start mb-2">
+                                <h2 class="h6 fw-bold mb-0" style="color: #0f3d5e;">Médico</h2>
+                                <span class="badge rounded-pill px-3 py-1 fw-semibold" style="background-color: #e6f0fa; color: #0f4c81;">
+                                    Activo
+                                </span>
+                            </div>
+                            <p class="text-muted small mb-0">Permisos correspondientes a las funciones establecidas para este perfil.</p>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6">
+                        <div class="card border rounded-4 shadow-sm p-4 bg-white h-100">
+                            <div class="d-flex justify-content-between align-items-start mb-2">
+                                <h2 class="h6 fw-bold mb-0" style="color: #0f3d5e;">Administrador</h2>
+                                <span class="badge rounded-pill px-3 py-1 fw-semibold" style="background-color: #e6f0fa; color: #0f4c81;">
+                                    Activo
+                                </span>
+                            </div>
+                            <p class="text-muted small mb-0">Permisos correspondientes a las funciones establecidas para este perfil.</p>
+                        </div>
+                    </div>
+                </section>
+            </main>
+        </div>
+    </div>
+
+    <!-- Modal Registrar Usuario (registrarUsuario.php) -->
+    <div class="modal fade" id="modalRegistrarUsuario" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content rounded-4 border-0 shadow">
+                <div class="modal-header border-bottom-0 pb-0">
+                    <h5 class="modal-title fw-bold" style="color: #0f3d5e;">Registrar usuario</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+                </div>
+                <form id="form-registrar-usuario">
+                    <div class="modal-body">
+                        <div class="row g-3">
+                            <div class="col-12">
+                                <label class="form-label small fw-semibold">Rol</label>
+                                <select name="rol" id="select-rol-usuario" class="form-select" required>
+                                    <option value="personal_asistencia_medica" selected>Personal de asistencia médica</option>
+                                    <option value="administrador">Administrador</option>
+                                </select>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label small fw-semibold">Nombre</label>
+                                <input type="text" name="nombre" class="form-control" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label small fw-semibold">Apellidos</label>
+                                <input type="text" name="apellidos" class="form-control" required>
+                            </div>
+                            <div class="col-12">
+                                <label class="form-label small fw-semibold">Correo</label>
+                                <input type="email" name="correo" class="form-control" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label small fw-semibold">Contraseña (8 a 72 caracteres)</label>
+                                <input type="password" name="contrasena" class="form-control" minlength="8" maxlength="72" required>
+                            </div>
+                            <div class="col-md-6" id="grupo-telefono-usuario">
+                                <label class="form-label small fw-semibold">Teléfono</label>
+                                <input type="text" name="telefono" class="form-control" placeholder="Opcional">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="modal-footer border-top-0 pt-0">
+                        <button type="button" class="btn btn-light rounded-3" data-bs-dismiss="modal">Cancelar</button>
+                        <button type="submit" class="btn text-white fw-semibold rounded-3" style="background-color: #3685b5;">Guardar usuario</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- JS de Bootstrap -->
+    <script src="./bootstrap-5.0.2-dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Conexión con obtenerUsuario.php y registrarUsuario.php -->
+    <script>
+        
+    </script>
+</body>
+</html>

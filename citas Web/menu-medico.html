@@ -794,130 +794,90 @@
 <script>
 
     document.addEventListener("DOMContentLoaded", async function () {
+        const URL_LOGIN = "https://raulavm.somos4a.org/citasWeb/index.html";
+        const API_BASE = "https://raulavm.somos4a.org/citasWeb/citasmedMovil/citas";
 
-        const idUsuario = sessionStorage.getItem("id_usuario");
-        const rol = sessionStorage.getItem("rol");
-        const nombre = sessionStorage.getItem("nombre") || "";
-        const apellidos = sessionStorage.getItem("apellidos") || "";
-        const idMedico = sessionStorage.getItem("id_medico");
+        let datosLocal = {};
+        try {
+            datosLocal = JSON.parse(localStorage.getItem("usuarioCitasMed") || "{}");
+        } catch {
+            datosLocal = {};
+        }
 
-        if (!idUsuario || rol !== "medico" || !idMedico) {
+        const idUsuario = sessionStorage.getItem("id_usuario") || datosLocal.id_usuario || "";
+        const rol = (sessionStorage.getItem("rol") || datosLocal.rol || "").toLowerCase().trim();
+        const nombre = sessionStorage.getItem("nombre") || datosLocal.nombre || "";
+        const apellidos = sessionStorage.getItem("apellidos") || datosLocal.apellidos || "";
 
-            window.location.href =
-                "https://raulavm.somos4a.org/citasWeb/index.html";
-
+        if (!idUsuario || rol !== "administrador") {
+            window.location.href = URL_LOGIN;
             return;
         }
 
-        const nombreCompleto =
-            (nombre + " " + apellidos).trim();
+        const nombreCompleto = (nombre + " " + apellidos).trim();
 
-        const nombreUsuario =
-            document.getElementById("nombreUsuario");
-
-        if (nombreUsuario && nombreCompleto !== "") {
-            nombreUsuario.textContent = nombreCompleto;
+        const elNombreUsuario = document.getElementById("usuario-nombre");
+        if (elNombreUsuario && nombreCompleto !== "") {
+            elNombreUsuario.textContent = nombreCompleto;
         }
 
-        const usuarioInicial =
-            document.getElementById("usuarioInicial");
-
-        if (usuarioInicial && nombreCompleto !== "") {
-
+        const elUsuarioInicial = document.getElementById("usuario-iniciales");
+        if (elUsuarioInicial && nombreCompleto !== "") {
             let iniciales = "";
-
-            if (nombre) {
-                iniciales += nombre.charAt(0);
-            }
-
-            if (apellidos) {
-                iniciales += apellidos.charAt(0);
-            }
-
-            usuarioInicial.textContent = iniciales.toUpperCase();
+            if (nombre) iniciales += nombre.charAt(0);
+            if (apellidos) iniciales += apellidos.charAt(0);
+            elUsuarioInicial.textContent = iniciales.toUpperCase();
         }
 
-        async function cargarEstadisticas() {
-
+        async function cargarEstadisticasAdmin() {
             try {
+                const [resCitas, resMedicos, resEspecialidades] = await Promise.all([
+                    fetch(`${API_BASE}/obtener_citas.php`, { cache: "no-store" }),
+                    fetch(`${API_BASE}/obtener_medico.php`, { cache: "no-store" }),
+                    fetch(`${API_BASE}/obtener_especialidades.php`, { cache: "no-store" })
+                ]);
 
-                const respuesta = await fetch(
-                    "https://raulavm.somos4a.org/citasWeb/citas-asignadas.php?id_medico=" +
-                    encodeURIComponent(idMedico),
-                    {
-                        cache: "no-store"
-                    }
-                );
+                const dataCitas = await resCitas.json();
+                const dataMedicos = await resMedicos.json();
+                const dataEspecialidades = await resEspecialidades.json();
 
-                const data = await respuesta.json();
+                const listaCitas = Array.isArray(dataCitas)
+                    ? dataCitas
+                    : (dataCitas.citas || dataCitas.datos || []);
 
-                if (!data.exito) {
-                    console.error(data.mensaje);
-                    return;
-                }
+                const listaMedicos = Array.isArray(dataMedicos)
+                    ? dataMedicos
+                    : (dataMedicos.medicos || dataMedicos.datos || []);
 
-                const citas = data.citas || [];
+                const listaEspecialidades = Array.isArray(dataEspecialidades)
+                    ? dataEspecialidades
+                    : (dataEspecialidades.especialidades || dataEspecialidades.datos || []);
 
-                let asignadas = 0;
-                let pendientes = 0;
-                let atendidas = 0;
+                const elTotalCitas = document.getElementById("totalCitas");
+                const elTotalMedicos = document.getElementById("totalMedicos");
+                const elTotalEspecialidades = document.getElementById("totalEspecialidades");
 
-                citas.forEach(function (cita) {
-
-                    const estado = String(cita.estado || "")
-                        .trim()
-                        .toLowerCase();
-
-                    if (estado === "confirmada") {
-                        asignadas++;
-                    }
-
-                    if (estado === "pendiente") {
-                        pendientes++;
-                    }
-
-                    if (estado === "atendida") {
-                        atendidas++;
-                    }
-
-                });
-
-                document.getElementById("totalCitas").textContent =
-                    asignadas;
-
-                document.getElementById("citasPendientes").textContent =
-                    pendientes;
-
-                document.getElementById("citasAtendidas").textContent =
-                    atendidas;
-
+                if (elTotalCitas) elTotalCitas.textContent = listaCitas.length;
+                if (elTotalMedicos) elTotalMedicos.textContent = listaMedicos.length;
+                if (elTotalEspecialidades) elTotalEspecialidades.textContent = listaEspecialidades.length;
             } catch (error) {
-
-                console.error(
-                    "No se pudieron cargar las estadísticas:",
-                    error
-                );
-
+                console.error("No se pudieron cargar las estadísticas del administrador:", error);
             }
-
         }
 
-        await cargarEstadisticas();
-
-        setInterval(cargarEstadisticas, 15000);
-
+        await cargarEstadisticasAdmin();
+        setInterval(cargarEstadisticasAdmin, 15000);
     });
 
-    document.getElementById("cerrarSesion").addEventListener("click", function (event) {
-
-        event.preventDefault();
-
-        sessionStorage.clear();
-
-        window.location.href =
-            "https://raulavm.somos4a.org/citasWeb/index.html";
-
-    });
+    const btnCerrarSesion = document.getElementById("btn-cerrar-sesion");
+    if (btnCerrarSesion) {
+        btnCerrarSesion.addEventListener("click", function (event) {
+            event.preventDefault();
+            sessionStorage.clear();
+            localStorage.removeItem("usuarioCitasMed");
+            window.location.href = "https://raulavm.somos4a.org/citasWeb/index.html";
+        });
+    }
 
 </script>
 
