@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Gestión de pacientes | CITASMED</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-body-tertiary" data-pagina="pacientes">
+<div class="container-fluid">
+    <div class="row min-vh-100">
+        <aside class="col-12 col-lg-3 col-xl-2 bg-white border-end p-3">
+            <div class="d-flex align-items-center gap-2 mb-4">
+                <img src="assets/logo-oficial.webp" width="44" height="44" class="object-fit-contain" alt="Logo CITASMED">
+                <strong class="text-primary-emphasis">CITASMED</strong>
+                <button class="btn btn-outline-primary btn-sm d-lg-none ms-auto" type="button" data-bs-toggle="collapse" data-bs-target="#menuEmpleado" aria-expanded="false" aria-controls="menuEmpleado">Menú</button>
+            </div>
+            <div class="collapse d-lg-block" id="menuEmpleado">
+                <div class="bg-primary-subtle text-primary-emphasis rounded-3 p-3 mb-3">
+                    <div class="small fw-bold text-primary text-uppercase">Perfil activo</div>
+                    <strong class="small">Personal de asistencia médica</strong>
+                </div>
+                <nav class="nav nav-pills flex-column gap-1">
+            <a href="empleado.html" class="nav-link text-secondary py-2" >Inicio</a>
+            <a href="pacientes.html" class="nav-link active py-2" aria-current="page">Gestión de pacientes</a>
+            <a href="citas.html" class="nav-link text-secondary py-2" >Gestión de citas</a>
+            <a href="medicos.html" class="nav-link text-secondary py-2" >Médicos y horarios</a>
+                </nav>
+                <div class="border-top mt-5 pt-3">
+                    <div class="small text-secondary mb-2">CITASMED · Personal de asistencia médica</div>
+                    <div class="bg-primary-subtle rounded-3 p-2 small mb-3" id="nombreUsuario">Personal de asistencia médica</div>
+                    <a href="salir.php" class="btn btn-outline-secondary w-100 text-start" role="button">Salir</a>
+                </div>
+            </div>
+        </aside>
+        <div class="col p-0">
+            <header class="bg-white border-bottom px-3 px-lg-4 py-3 d-flex justify-content-between align-items-center gap-2">
+                <span class="small text-secondary">Gestión de citas médicas</span>
+                <span class="badge rounded-pill text-primary bg-primary-subtle d-none d-md-inline">Personal de asistencia médica</span>
+            </header>
+            <main class="container-fluid px-3 px-lg-4 py-4">
+                <div id="aviso" role="status" aria-live="polite"></div>
+                <a href="empleado.html" class="small text-decoration-none">← Regresar al panel</a>
+                <div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mt-3 mb-4">
+                    <div><h1 class="h3 mb-1">Gestión de pacientes</h1><p class="text-secondary mb-0">Consulta y actualiza la información de pacientes.</p></div>
+                    <button class="btn btn-outline-primary" type="button" id="nuevoPaciente">+ Registrar paciente</button>
+                </div>
+                <div class="card mb-3"><div class="card-body">
+                    <label class="form-label" for="buscarPaciente">Buscar paciente</label>
+                    <input class="form-control" id="buscarPaciente" type="search" placeholder="Nombre o teléfono" autocomplete="off">
+                </div></div>
+                <div id="listaPacientes" class="list-group shadow-sm"><div class="list-group-item text-secondary">Consultando pacientes...</div></div>
+                <div class="modal fade" id="modalPaciente" tabindex="-1" aria-labelledby="tituloPaciente" aria-hidden="true">
+                    <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable"><div class="modal-content">
+                        <form id="formPaciente">
+                            <div class="modal-header"><h2 class="modal-title fs-5" id="tituloPaciente">Registrar paciente</h2><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button></div>
+                            <div class="modal-body"><div class="row g-3">
+                                <input type="hidden" id="idPaciente" name="id_paciente" value="0">
+                                <div class="col-12"><label class="form-label" for="nombrePaciente">Nombre(s)</label><input class="form-control" id="nombrePaciente" name="nombre" maxlength="100" required></div>
+                                <div class="col-sm-6"><label class="form-label" for="paternoPaciente">Apellido paterno</label><input class="form-control" id="paternoPaciente" name="apellido_paterno" maxlength="100" required></div>
+                                <div class="col-sm-6"><label class="form-label" for="maternoPaciente">Apellido materno</label><input class="form-control" id="maternoPaciente" name="apellido_materno" maxlength="100"></div>
+                                <div class="col-12"><label class="form-label" for="correoPaciente">Correo electrónico</label><input type="email" class="form-control" id="correoPaciente" name="correo" maxlength="150" required></div>
+                                <div class="col-12"><label class="form-label" for="telefonoPaciente">Teléfono (10 dígitos)</label><input type="tel" class="form-control" id="telefonoPaciente" name="telefono" pattern="[0-9]{10}" maxlength="10" required></div>
+                                <div class="col-12"><label class="form-label" for="fechaPaciente">Fecha de nacimiento</label><input type="date" class="form-control" id="fechaPaciente" name="fecha_nacimiento" required></div>
+                                <div class="col-12" id="grupoClavePaciente"><label class="form-label" for="clavePaciente">Contraseña (mínimo 8 caracteres)</label><input type="password" class="form-control" id="clavePaciente" name="contrasena" minlength="8" maxlength="72" autocomplete="new-password"></div>
+                            </div></div>
+                            <div class="modal-footer"><button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cerrar</button><button type="submit" class="btn btn-primary">Guardar paciente</button></div>
+                        </form>
+                    </div></div>
+                </div>
+
+            </main>
+        </div>
+    </div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="assets/empleado.js"></script>
+</body>
+</html>

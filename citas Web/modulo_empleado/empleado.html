@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Panel de empleado | CITASMED</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-body-tertiary" data-pagina="empleado">
+<div class="container-fluid">
+    <div class="row min-vh-100">
+        <aside class="col-12 col-lg-3 col-xl-2 bg-white border-end p-3">
+            <div class="d-flex align-items-center gap-2 mb-4">
+                <img src="assets/logo-oficial.webp" width="44" height="44" class="object-fit-contain" alt="Logo CITASMED">
+                <strong class="text-primary-emphasis">CITASMED</strong>
+                <button class="btn btn-outline-primary btn-sm d-lg-none ms-auto" type="button" data-bs-toggle="collapse" data-bs-target="#menuEmpleado" aria-expanded="false" aria-controls="menuEmpleado">Menú</button>
+            </div>
+            <div class="collapse d-lg-block" id="menuEmpleado">
+                <div class="bg-primary-subtle text-primary-emphasis rounded-3 p-3 mb-3">
+                    <div class="small fw-bold text-primary text-uppercase">Perfil activo</div>
+                    <strong class="small">Personal de asistencia médica</strong>
+                </div>
+                <nav class="nav nav-pills flex-column gap-1">
+            <a href="empleado.html" class="nav-link active py-2" aria-current="page">Inicio</a>
+            <a href="pacientes.html" class="nav-link text-secondary py-2" >Gestión de pacientes</a>
+            <a href="citas.html" class="nav-link text-secondary py-2" >Gestión de citas</a>
+            <a href="medicos.html" class="nav-link text-secondary py-2" >Médicos y horarios</a>
+                </nav>
+                <div class="border-top mt-5 pt-3">
+                    <div class="small text-secondary mb-2">CITASMED · Personal de asistencia médica</div>
+                    <div class="bg-primary-subtle rounded-3 p-2 small mb-3" id="nombreUsuario">Personal de asistencia médica</div>
+                    <a href="salir.php" class="btn btn-outline-secondary w-100 text-start" role="button">Salir</a>
+                </div>
+            </div>
+        </aside>
+        <div class="col p-0">
+            <header class="bg-white border-bottom px-3 px-lg-4 py-3 d-flex justify-content-between align-items-center gap-2">
+                <span class="small text-secondary">Gestión de citas médicas</span>
+                <span class="badge rounded-pill text-primary bg-primary-subtle d-none d-md-inline">Personal de asistencia médica</span>
+            </header>
+            <main class="container-fluid px-3 px-lg-4 py-4">
+                <div id="aviso" role="status" aria-live="polite"></div>
+                <div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-4">
+                    <div>
+                        <p class="small fw-bold text-primary text-uppercase mb-1">Panel de empleado</p>
+                        <h1 class="h3 mb-1">Gestión de la clínica</h1>
+                        <p class="text-secondary mb-0">Funciones disponibles de acuerdo con el tipo de usuario.</p>
+                    </div>
+                    <a href="citas.html#registrar" class="btn btn-outline-primary">+ Registrar cita</a>
+                </div>
+                <div class="row g-3 mb-4">
+                    <div class="col-md-4"><div class="card shadow-sm h-100"><div class="card-body"><strong class="fs-3 text-primary" id="totalCitas">—</strong><div class="text-secondary small">Citas activas</div></div></div></div>
+                    <div class="col-md-4"><div class="card shadow-sm h-100"><div class="card-body"><strong class="fs-3 text-primary" id="totalMedicos">—</strong><div class="text-secondary small">Médicos registrados</div></div></div></div>
+                    <div class="col-md-4"><div class="card shadow-sm h-100"><div class="card-body"><strong class="fs-3 text-primary" id="totalEspecialidades">—</strong><div class="text-secondary small">Especialidades</div></div></div></div>
+                </div>
+                <h2 class="h5 mb-3">Funciones disponibles</h2>
+                <div class="row g-3 mb-4">
+                    <div class="col-md-4"><a class="card shadow-sm h-100 text-decoration-none" href="pacientes.html"><div class="card-body text-primary">Gestión de pacientes →</div></a></div>
+                    <div class="col-md-4"><a class="card shadow-sm h-100 text-decoration-none" href="citas.html"><div class="card-body text-primary">Gestión de citas →</div></a></div>
+                    <div class="col-md-4"><a class="card shadow-sm h-100 text-decoration-none" href="medicos.html"><div class="card-body text-primary">Médicos y horarios →</div></a></div>
+                </div>
+                <div class="card shadow-sm"><div class="card-body">
+                    <h2 class="h6">Foto de perfil (opcional)</h2>
+                    <img id="fotoPerfil" class="rounded-3 object-fit-cover mb-3 d-none" src="" width="90" height="90" alt="Foto de perfil">
+                    <form id="formFoto" enctype="multipart/form-data" class="row g-2 align-items-end">
+                        <div class="col-md-8"><label class="form-label" for="foto">Seleccionar imagen (máximo 2 MB)</label><input id="foto" name="foto" type="file" class="form-control" accept="image/jpeg,image/png,image/webp" required></div>
+                        <div class="col-md-auto"><button class="btn btn-outline-primary" type="submit">Subir foto</button></div>
+                    </form>
+                </div></div>
+
+            </main>
+        </div>
+    </div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="assets/empleado.js"></script>
+</body>
+</html>
